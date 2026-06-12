@@ -3,7 +3,9 @@ project(OsEmulator)
 
 set(CMAKE_CXX_STANDARD 17)
 
-find_package(glfw3 REQUIRED)
+if (APPLE)
+    find_package(glfw3 REQUIRED)
+endif()
 find_package(OpenGL REQUIRED)
 
 set(SOURCES
@@ -27,11 +29,16 @@ add_executable(OsEmulator ${SOURCES})
 target_include_directories(OsEmulator PRIVATE
     vendor/imgui
     vendor/imgui/backends
+
 )
 
-target_link_libraries(OsEmulator PRIVATE glfw OpenGL::GL)
+target_link_libraries(OsEmulator PRIVATE OpenGL::GL)
 
 # macOS specific linking for Apple Frameworks
 if (APPLE)
+  target_link_libraries(OsEmulator PRIVATE glfw)
   target_link_libraries(OsEmulator PRIVATE "-framework Cocoa" "-framework IOKit" "-framework CoreVideo")
+else()
+  target_include_directories(OsEmulator PRIVATE "C:/glfw-3.4.bin.WIN64/include")
+  target_link_libraries(OsEmulator PRIVATE "C:/glfw-3.4.bin.WIN64/lib-vc2022/glfw3.lib")
 endif()
