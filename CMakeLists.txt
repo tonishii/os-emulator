@@ -1,0 +1,37 @@
+cmake_minimum_required(VERSION 3.10)
+project(OsEmulator)
+
+set(CMAKE_CXX_STANDARD 17)
+
+find_package(glfw3 REQUIRED)
+find_package(OpenGL REQUIRED)
+
+set(SOURCES
+    src/main.cpp
+    # src/emulator.cpp
+
+    # --- THE CORE IMGUI FILES ---
+    vendor/imgui/imgui.cpp
+    vendor/imgui/imgui_demo.cpp
+    vendor/imgui/imgui_draw.cpp
+    vendor/imgui/imgui_tables.cpp
+    vendor/imgui/imgui_widgets.cpp
+
+    # --- THE BACKEND IMGUI FILES ---
+    vendor/imgui/backends/imgui_impl_glfw.cpp
+    vendor/imgui/backends/imgui_impl_opengl3.cpp
+)
+
+add_executable(OsEmulator ${SOURCES})
+
+target_include_directories(OsEmulator PRIVATE
+    vendor/imgui
+    vendor/imgui/backends
+)
+
+target_link_libraries(OsEmulator PRIVATE glfw OpenGL::GL)
+
+# macOS specific linking for Apple Frameworks
+if (APPLE)
+  target_link_libraries(OsEmulator PRIVATE "-framework Cocoa" "-framework IOKit" "-framework CoreVideo")
+endif()
