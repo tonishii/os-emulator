@@ -128,6 +128,7 @@ bool IsTaskManagerVisible();
     // Our state
     bool show_demo_window = true;
     bool show_another_window = false;
+    bool tmBtn = true;
     ImVec4 clear_color = ImVec4(0.45f, 0.55f, 0.60f, 1.00f);
     bool testing_window = true;
     bool checkboxtest = false;
@@ -190,11 +191,13 @@ bool IsTaskManagerVisible();
             ImGui::End();
         }
         bool currentState = IsTaskManagerVisible();
-
-        if (ImGui::Button("Task Manager")) {
-          currentState = !currentState;
-          TriggerTaskManager(currentState);
+        
+        ImGui::Begin("Task Manager Button");
+        if (ImGui::Button("Task Manager", ImVec2(100.0f, 40.0f))) {
+          TriggerTaskManager(!currentState);
         }
+        ImGui::End();
+
         DrawTaskManager();
 
         // 3. Show another simple window.
