@@ -11,7 +11,35 @@ public:
         if (!m_IsVisible) return;
 
         if (ImGui::Begin("Task Manager", &m_IsVisible)) {
-            ImGui::Text("why does yuri on ice have yuri in its name if its yaoi");
+            ImGui::Text("Processes");
+            ImGui::BeginTable("table2", 7);
+            // above columns
+            ImGui::TableSetupColumn("Process Name");
+            ImGui::TableSetupColumn("PID");
+            ImGui::TableSetupColumn("CPU");
+            ImGui::TableSetupColumn("Memory");
+            ImGui::TableSetupColumn("Disk");
+            ImGui::TableSetupColumn("Network");
+            ImGui::TableSetupColumn("GPU");
+            ImGui::TableHeadersRow();
+            for (int row = 0; row < 4; row++) {
+                ImGui::TableNextRow();
+                ImGui::TableNextColumn();
+                ImGui::Text("Row %d", row);
+                ImGui::TableNextColumn();
+                ImGui::Text("Some contents");
+                ImGui::TableNextColumn();
+                ImGui::Text("123.456");
+                ImGui::TableNextColumn();
+                ImGui::Text("something else");
+                ImGui::TableNextColumn();
+                ImGui::Text("Some contents");
+                ImGui::TableNextColumn();
+                ImGui::Text("123.456");
+                ImGui::TableNextColumn();
+                ImGui::Text("wan");
+            }
+            ImGui::EndTable();
         }
         ImGui::End();
     }
