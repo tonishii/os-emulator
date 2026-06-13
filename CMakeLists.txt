@@ -10,6 +10,7 @@ find_package(OpenGL REQUIRED)
 
 set(SOURCES
     src/main.cpp
+    src/taskmanager.cpp
     # src/emulator.cpp
 
     # --- THE CORE IMGUI FILES ---

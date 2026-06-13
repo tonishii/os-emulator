@@ -3,6 +3,9 @@
 #include "imgui_impl_opengl3.h"
 #include <GLFW/glfw3.h>
 
+void TriggerTaskManager(bool visible);
+void DrawTaskManager();
+
 int main() {
   // 1. Initialize GLFW & OpenGL Context
   if (!glfwInit()) {
@@ -44,6 +47,9 @@ int main() {
   ImGui_ImplGlfw_InitForOpenGL(window, true);
   ImGui_ImplOpenGL3_Init(glsl_version);
 
+  // task manager var
+  bool visibleTM = false;
+
   // 3. Main Emulator Loop
   while (!glfwWindowShouldClose(window)) {
     glfwPollEvents();
@@ -56,10 +62,15 @@ int main() {
     // Build your emulator UI
     ImGui::Begin("Emulator Debugger");
     ImGui::Text("CPU Registers");
+    if (ImGui::Button("Task Manager")) {
+      visibleTM = !visibleTM;
+      TriggerTaskManager(!visibleTM);
+    }
+    
 
     // Add your emulator hooks here
     ImGui::End();
-
+    DrawTaskManager();
     // Render
     ImGui::Render();
 
