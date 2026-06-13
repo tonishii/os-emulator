@@ -12,6 +12,7 @@ set(SOURCES
     src/main.cpp
     src/TaskManager.cpp
     src/Taskbar.cpp
+    src/Desktop.cpp
 
     # --- THE CORE IMGUI FILES ---
     vendor/imgui/imgui.cpp

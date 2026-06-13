@@ -1,11 +1,13 @@
 #include "Taskbar.h"
+#include "imgui.h"
 #include <chrono>
 #include <ctime>
 
 extern bool IsTaskManagerVisible();
 extern void TriggerTaskManager(bool visible);
 
-void Taskbar::draw(GLFWwindow *window) {
+void Taskbar::draw(GLFWwindow *window)
+{
   ImGuiIO &io = ImGui::GetIO();
 
   float taskbar_height = 60.0f;
@@ -71,7 +73,6 @@ void Taskbar::draw(GLFWwindow *window) {
   float clock_width = ImGui::CalcTextSize(clock_buffer).x;
   float item_spacing = ImGui::GetStyle().ItemSpacing.x;
   float window_padding = ImGui::GetStyle().WindowPadding.x;
-
 
   float right_items_width = clock_width + item_spacing + pwr_btn_width;
   ImGui::SameLine(ImGui::GetWindowWidth() - right_items_width - window_padding);

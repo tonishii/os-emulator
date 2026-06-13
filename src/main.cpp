@@ -3,7 +3,7 @@
 #include "imgui_impl_opengl3.h"
 #include <stdio.h>
 
-#include "Desktop.cpp"
+#include "Desktop.h"
 #include "Taskbar.h"
 
 #define GL_SILENCE_DEPRECATION
