@@ -22,6 +22,9 @@ set(SOURCES
     # --- THE BACKEND IMGUI FILES ---
     vendor/imgui/backends/imgui_impl_glfw.cpp
     vendor/imgui/backends/imgui_impl_opengl3.cpp
+
+    # --- STB IMAGE ---
+    vendor/stb_image/stb_image.cpp
 )
 
 add_executable(OsEmulator ${SOURCES})
@@ -29,7 +32,7 @@ add_executable(OsEmulator ${SOURCES})
 target_include_directories(OsEmulator PRIVATE
     vendor/imgui
     vendor/imgui/backends
-
+    vendor/stb_image
 )
 
 target_link_libraries(OsEmulator PRIVATE OpenGL::GL)
