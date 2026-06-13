@@ -61,7 +61,11 @@ bool LoadTextureFromFile(const char* file_name, GLuint* out_texture, int* out_wi
 }
 
 void Desktop::init() {
-    is_loaded = LoadTextureFromFile("../images/wallpaperflare.com_wallpaper-2.jpg", &bg_texture, &bg_width, &bg_height);
+    #if defined(_WIN32)
+        is_loaded = LoadTextureFromFile("..\\..\\images\\wallpaperflare.com_wallpaper-2.jpg", &bg_texture, &bg_width, &bg_height);
+    #else
+        is_loaded = LoadTextureFromFile("../images/wallpaperflare.com_wallpaper-2.jpg", &bg_texture, &bg_width, &bg_height);
+    #endif
 }
 
 void Desktop::draw(GLFWwindow* window){
