@@ -1,5 +1,3 @@
-// (GLFW is a cross-platform general purpose library for handling windows, inputs, OpenGL/Vulkan/Metal graphics context creation, etc.)
-
 #include "imgui.h"
 #include "imgui_impl_glfw.h"
 #include "imgui_impl_opengl3.h"
@@ -9,38 +7,25 @@
 #include "Taskbar.h"
 
 #define GL_SILENCE_DEPRECATION
-#if defined(IMGUI_IMPL_OPENGL_ES2)
-#include <GLES2/gl2.h>
-#endif
-#include <GLFW/glfw3.h> // Will drag system OpenGL headers
+#include <GLFW/glfw3.h>
 
-// [Win32] Our example includes a copy of glfw3.lib pre-compiled with VS2010 to maximize ease of testing and compatibility with old VS compilers.
-// To link with VS2010-era libraries, VS2015+ requires linking with legacy_stdio_definitions.lib, which we do using this pragma.
-// Your own project should not be affected, as you are likely to link with a newer binary of GLFW that is adequate for your version of Visual Studio.
 #if defined(_MSC_VER) && (_MSC_VER >= 1900) && !defined(IMGUI_DISABLE_WIN32_FUNCTIONS)
 #pragma comment(lib, "legacy_stdio_definitions")
 #endif
 
-// This example can also compile and run with Emscripten! See 'Makefile.emscripten' for details.
-#ifdef __EMSCRIPTEN__
-#include "../libs/emscripten/emscripten_mainloop_stub.h"
-#endif
+extern void TriggerTaskManager(bool visible);
+extern void DrawTaskManager();
+extern bool IsTaskManagerVisible();
 
-static void glfw_error_callback(int error, const char* description)
-{
+static void glfw_error_callback(int error, const char* description) {
   fprintf(stderr, "GLFW Error %d: %s\n", error, description);
 }
 
 // Main code
-int main(int, char**)
-{
+int main(int, char**) {
   glfwSetErrorCallback(glfw_error_callback);
   if (!glfwInit())
     return 1;
-
-  void TriggerTaskManager(bool visible);
-  void DrawTaskManager();
-  bool IsTaskManagerVisible();
 
   // Decide GL+GLSL versions
   #if defined(IMGUI_IMPL_OPENGL_ES2)
@@ -74,8 +59,10 @@ int main(int, char**)
   // Create window with graphics context
   float main_scale = ImGui_ImplGlfw_GetContentScaleForMonitor(glfwGetPrimaryMonitor()); // Valid on GLFW 3.3+ only
   GLFWwindow* window = glfwCreateWindow((int)(1280 * main_scale), (int)(800 * main_scale), "Dear ImGui GLFW+OpenGL3 example", nullptr, nullptr);
+
   if (window == nullptr)
     return 1;
+
   glfwMakeContextCurrent(window);
   glfwSwapInterval(1); // Enable vsync
 
@@ -88,9 +75,6 @@ int main(int, char**)
 
   // Setup Dear ImGui style
   ImGui::StyleColorsDark();
-  //ImGui::StyleColorsLight();
-
-  // Setup scaling
   ImGuiStyle& style = ImGui::GetStyle();
   style.ScaleAllSizes(main_scale);        // Bake a fixed style scale. (until we have a solution for dynamic style scaling, changing this requires resetting Style + calling this again)
   style.FontScaleDpi = main_scale;        // Set initial font scale. (in docking branch: using io.ConfigDpiScaleFonts=true automatically overrides this for every window depending on the current monitor)
@@ -132,27 +116,18 @@ int main(int, char**)
 
   Desktop myDesktop;
   Taskbar myTaskbar;
-
   myDesktop.init();
 
   // Main loop
-  #ifdef __EMSCRIPTEN__
-    // For an Emscripten build we are disabling file-system access, so let's not attempt to do a fopen() of the imgui.ini file.
-    // You may manually call LoadIniSettingsFromMemory() to load settings from your own storage.
-    io.IniFilename = nullptr;
-    EMSCRIPTEN_MAINLOOP_BEGIN
-  #else
-    while (!glfwWindowShouldClose(window))
-  #endif
-  {
+  while (!glfwWindowShouldClose(window)) {
     // Poll and handle events (inputs, window resize, etc.)
     // You can read the io.WantCaptureMouse, io.WantCaptureKeyboard flags to tell if dear imgui wants to use your inputs.
     // - When io.WantCaptureMouse is true, do not dispatch mouse input data to your main application, or clear/overwrite your copy of the mouse data.
     // - When io.WantCaptureKeyboard is true, do not dispatch keyboard input data to your main application, or clear/overwrite your copy of the keyboard data.
     // Generally you may always pass all inputs to dear imgui, and hide them from your application based on those two flags.
     glfwPollEvents();
-    if (glfwGetWindowAttrib(window, GLFW_ICONIFIED) != 0)
-    {
+
+    if (glfwGetWindowAttrib(window, GLFW_ICONIFIED) != 0) {
       ImGui_ImplGlfw_Sleep(10);
       continue;
     }
@@ -167,7 +142,7 @@ int main(int, char**)
 
     // 1. Show the big demo window (Most of the sample code is in ImGui::ShowDemoWindow()! You can browse its code to learn more about Dear ImGui!).
     if (show_demo_window)
-        ImGui::ShowDemoWindow(&show_demo_window);
+      ImGui::ShowDemoWindow(&show_demo_window);
 
     // 2. Show a simple window that we create ourselves. We use a Begin/End pair to create a named window.
     {
@@ -193,42 +168,7 @@ int main(int, char**)
       ImGui::End();
     }
 
-    bool currentState = IsTaskManagerVisible();
-
-    ImGui::Begin("Task Manager Button");
-    if (ImGui::Button("Task Manager", ImVec2(100.0f, 40.0f))) {
-      TriggerTaskManager(!currentState);
-    }
-    ImGui::End();
-
     DrawTaskManager();
-
-    // 3. Show another simple window.
-    if (show_another_window)
-    {
-      ImGui::Begin("Another Window", &show_another_window);   // Pass a pointer to our bool variable (the window will have a closing button that will clear the bool when clicked)
-      ImGui::Text("Hello from another window!");
-      if (ImGui::Button("Close Me"))
-        show_another_window = false;
-      ImGui::End();
-    }
-
-    //ImGui::SetNextWindowPos(ImVec2(0, 0));
-    if (testing_window){
-      ImGui::SetNextWindowSize(ImVec2(300, 300));
-      ImGui::Begin("D====3", &testing_window, ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoScrollbar);
-      ImGui::SetCursorPosX(ImGui::GetWindowSize().x / 2 - ImGui::CalcTextSize("Hello!!!").x / 2);
-      ImGui::Text("Hello!!!");
-      ImGui::SetCursorPosX(ImGui::GetWindowSize().x - ImGui::CalcItemWidth());
-      if (ImGui::Button("Close Me"))
-        show_another_window = false;
-
-      ImGui::Checkbox("testing",&checkboxtest);
-      if (checkboxtest){
-        ImGui::Text("HELLO");
-      }
-      ImGui::End();
-    }
 
     // Rendering
     ImGui::Render();
