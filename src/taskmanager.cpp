@@ -1,19 +1,57 @@
 #include "imgui.h"
+#include <vector>
+#include <string>
+
+struct Process {
+    std::string name;
+    int pid;
+    float cpu;
+    float memory;
+    float disk;
+    float network;
+    float gpu;
+};
 
 class TaskManager {
 private:
     bool m_IsVisible = false;
+    float updTimer = 0.0f;
+    float interval = 1.0f;
+    std::vector<Process> processes;
 
 public:
+    TaskManager() {
+        processes = {
+            {"VSCode.exe", 170, 21.1f, 0.1f, 0.0f, 0.0f, 0.0f},
+            {"Discord.exe", 124, 10.1f, 6.2f, 0.0f, 0.0f, 0.0f},
+            {"chromium.exe", 432, 7.15f, 1.1f, 0.0f, 0.0f, 0.0f},
+            {"System", 1, 3.1f, 4.8f, 0.1f, 0.0f, 0.1f},
+            {"steam.exe", 704, 1.05f, 2.4f, 0.0f, 0.0f, 0.0f}
+        };
+    }
     void SetVisible(bool visible) { m_IsVisible = visible; }
     
     void Draw() {
         if (!m_IsVisible) return;
 
+        updTimer += ImGui::GetIO().DeltaTime;
+            if (updTimer >= interval) {
+                updTimer = 0.0f;
+
+                for (Process& process : processes) {
+                    process.cpu = (rand() % 120) / 10.0f;        
+                    process.memory += ((rand() % 20) - 10) / 10.0f; 
+                    process.memory = std::max(1.0f, process.memory);
+                    process.disk = (rand() % 20) / 10.0f;
+                    process.network= (float)(rand() % 5);
+                    process.gpu = (float)(rand() % 500) / 10;
+                }
+            }
+
         if (ImGui::Begin("Task Manager", &m_IsVisible)) {
             ImGui::Text("Processes");
             ImGui::BeginTable("table2", 7);
-            // above columns
+            // header columns
             ImGui::TableSetupColumn("Process Name");
             ImGui::TableSetupColumn("PID");
             ImGui::TableSetupColumn("CPU");
@@ -22,22 +60,23 @@ public:
             ImGui::TableSetupColumn("Network");
             ImGui::TableSetupColumn("GPU");
             ImGui::TableHeadersRow();
-            for (int row = 0; row < 4; row++) {
+            // indiv row
+            for (const Process& process : processes) {
                 ImGui::TableNextRow();
                 ImGui::TableNextColumn();
-                ImGui::Text("Row %d", row);
+                ImGui::Text("%s", process.name.c_str());
                 ImGui::TableNextColumn();
-                ImGui::Text("Some contents");
+                ImGui::Text("%d", process.pid);
                 ImGui::TableNextColumn();
-                ImGui::Text("123.456");
+                ImGui::Text("%.1f%%", process.cpu);
                 ImGui::TableNextColumn();
-                ImGui::Text("something else");
+                ImGui::Text("%.1f%%", process.memory);
                 ImGui::TableNextColumn();
-                ImGui::Text("Some contents");
+                ImGui::Text("%.1f MB/s", process.disk);
                 ImGui::TableNextColumn();
-                ImGui::Text("123.456");
+                ImGui::Text("%.1f Mbps", process.network);
                 ImGui::TableNextColumn();
-                ImGui::Text("wan");
+                ImGui::Text("%.1f%%", process.gpu);
             }
             ImGui::EndTable();
         }
@@ -45,7 +84,6 @@ public:
     }
 };
 
-// 2. Create a single global instance of this class inside this file
 static TaskManager taskManager;
 
 void TriggerTaskManager(bool visible) {
