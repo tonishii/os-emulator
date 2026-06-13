@@ -18,6 +18,8 @@ private:
     float updTimer = 0.0f;
     float interval = 1.0f;
     std::vector<Process> processes;
+    float cpuUtil;
+    float memUtil;
 
 public:
     TaskManager() {
@@ -28,6 +30,8 @@ public:
             {"System", 1, 3.1f, 4.8f, 0.1f, 0.0f, 0.1f},
             {"steam.exe", 704, 1.05f, 2.4f, 0.0f, 0.0f, 0.0f}
         };
+        cpuUtil = 0.5;
+        memUtil = 0.4;
     }
     void SetVisible(bool visible) { m_IsVisible = visible; }
     bool IsVisible() const { return m_IsVisible; }
@@ -46,6 +50,8 @@ public:
                     process.network= (float)(rand() % 5);
                     process.gpu = (float)(rand() % 500) / 10;
                 }
+                cpuUtil = (float)(rand() % 101) / 100.0f;
+                memUtil = (float)(rand() % 101) / 100.0f;
             }
 
         if (ImGui::Begin("Task Manager", &m_IsVisible)) {
@@ -79,6 +85,10 @@ public:
                 ImGui::Text("%.1f%%", process.gpu);
             }
             ImGui::EndTable();
+            ImGui::Text("CPU Utilization");
+            ImGui::ProgressBar(cpuUtil, ImVec2(-1.0f, 0.0f));
+            ImGui::Text("Memory Utilization");
+            ImGui::ProgressBar(memUtil, ImVec2(-1.0f, 0.0f));
         }
         ImGui::End();
     }
