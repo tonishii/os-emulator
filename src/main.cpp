@@ -42,6 +42,10 @@ int main(int, char**)
     if (!glfwInit())
         return 1;
 
+void TriggerTaskManager(bool visible);
+void DrawTaskManager();
+bool IsTaskManagerVisible();
+
     // Decide GL+GLSL versions
 #if defined(IMGUI_IMPL_OPENGL_ES2)
     // GL ES 2.0 + GLSL 100 (WebGL 1.0)
@@ -185,6 +189,13 @@ int main(int, char**)
             ImGui::Text("Application average %.3f ms/frame (%.1f FPS)", 1000.0f / io.Framerate, io.Framerate);
             ImGui::End();
         }
+        bool currentState = IsTaskManagerVisible();
+
+        if (ImGui::Button("Task Manager")) {
+          currentState = !currentState;
+          TriggerTaskManager(currentState);
+        }
+        DrawTaskManager();
 
         // 3. Show another simple window.
         if (show_another_window)
