@@ -1,11 +1,14 @@
 #include "imgui.h"
 #include "imgui_impl_glfw.h"
 #include "imgui_impl_opengl3.h"
+#include "booploader.h"
 #include <GLFW/glfw3.h>
 
-int main() {
+int main()
+{
   // 1. Initialize GLFW & OpenGL Context
-  if (!glfwInit()) {
+  if (!glfwInit())
+  {
     return -1;
   }
 
@@ -44,8 +47,38 @@ int main() {
   ImGui_ImplGlfw_InitForOpenGL(window, true);
   ImGui_ImplOpenGL3_Init(glsl_version);
 
+  BootLoader bl;
+
+  while (!bl.isDone())
+  {
+    ImGui_ImplOpenGL3_NewFrame();
+    ImGui_ImplGlfw_NewFrame();
+    ImGui::NewFrame();
+
+    bl.renderBaseConsole();
+
+    // Render
+    ImGui::Render();
+
+    // Update viewport size in case window is resized
+    int display_w, display_h;
+    glfwGetFramebufferSize(window, &display_w, &display_h);
+    glViewport(0, 0, display_w, display_h);
+
+    // Clear the screen
+    glClearColor(0.1f, 0.1f, 0.1f, 1.0f); // Dark grey background
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    // Draw ImGui
+    ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
+
+    // Swap buffers
+    glfwSwapBuffers(window);
+  }
+
   // 3. Main Emulator Loop
-  while (!glfwWindowShouldClose(window)) {
+  while (!glfwWindowShouldClose(window))
+  {
     glfwPollEvents();
 
     // Start the ImGui frame
@@ -57,7 +90,7 @@ int main() {
     ImGui::Begin("Emulator Debugger");
     ImGui::Text("CPU Registers");
 
-    // Add your emulator hooks here
+    // // Add your emulator hooks here
     ImGui::End();
 
     // Render

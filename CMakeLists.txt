@@ -10,6 +10,8 @@ find_package(OpenGL REQUIRED)
 
 set(SOURCES
     src/main.cpp
+    src/booploader.cpp
+    src/booploader.h
     # src/emulator.cpp
 
     # --- THE CORE IMGUI FILES ---
