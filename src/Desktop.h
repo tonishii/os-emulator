@@ -12,7 +12,6 @@ private:
     bool is_loaded = false;
 
 public:
-    void init(); 
+    void init();
     void draw(GLFWwindow* window);
-    void clock();
 };

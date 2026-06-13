@@ -7,8 +7,6 @@
 #include <GLES2/gl2.h>
 #endif
 #include <GLFW/glfw3.h>
-#include <chrono>
-#include <ctime>
 
 // Simple helper function to load an image into a OpenGL texture with common settings
 bool LoadTextureFromMemory(const void* data, size_t data_size, GLuint* out_texture, int* out_width, int* out_height)
@@ -71,9 +69,9 @@ void Desktop::init() {
 void Desktop::draw(GLFWwindow* window){
     ImGui::SetNextWindowPos(ImVec2(0,0));
     ImGui::SetNextWindowSize(ImGui::GetIO().DisplaySize);
-    ImGui::Begin("Desktop", nullptr, 
-        ImGuiWindowFlags_NoCollapse | 
-        ImGuiWindowFlags_NoMove | 
+    ImGui::Begin("Desktop", nullptr,
+        ImGuiWindowFlags_NoCollapse |
+        ImGuiWindowFlags_NoMove |
         ImGuiWindowFlags_NoBringToFrontOnFocus |
         ImGuiWindowFlags_NoResize |
         ImGuiWindowFlags_NoTitleBar
@@ -81,50 +79,13 @@ void Desktop::draw(GLFWwindow* window){
 
     if (is_loaded && bg_texture != 0) {
         ImGui::GetWindowDrawList()->AddImage(
-            (ImTextureID)(intptr_t)bg_texture, 
-            ImVec2(0, 0), 
+            (ImTextureID)(intptr_t)bg_texture,
+            ImVec2(0, 0),
             ImGui::GetIO().DisplaySize
         );
     } else {
         ImGui::TextColored(ImVec4(1, 0, 0, 1), "Failed to load background image!");
     }
 
-    clock();
-
-    ImVec2 pwr_btn_pos = ImVec2(ImGui::GetIO().DisplaySize.x - 80.0f, ImGui::GetIO().DisplaySize.y - 45.0f); 
-    ImGui::SetCursorScreenPos(pwr_btn_pos);
-
-    // Render the button
-    ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(255.0f, 0.0f, 0.0f, 1.0f));
-
-    if (ImGui::Button(" PWR ", ImVec2(60.0f, 30.0f))) {
-        glfwSetWindowShouldClose(window, GLFW_TRUE); 
-    }
-        
-    ImGui::PopStyleColor();
-
     ImGui::End();
-}
-
-void Desktop::clock(){
-    auto now = std::chrono::system_clock::now(); 
-    auto time = std::chrono::system_clock::to_time_t(now); 
-    struct tm timeinfo; 
-    #if defined(_WIN32)
-        localtime_s(&timeinfo, &time);  
-    #else
-        localtime_r(&time, &timeinfo);    
-    #endif
-
-    char buffer[64]; 
-    strftime(buffer, sizeof(buffer), "%I:%M:%S %p", &timeinfo); 
-
-    ImVec2 textSize = ImGui::CalcTextSize(buffer); 
-    ImVec2 screen_pos = ImVec2(ImGui::GetIO().DisplaySize.x - textSize.x - 90.0f, ImGui::GetIO().DisplaySize.y - 40.0f); 
-
-    ImGui::SetCursorScreenPos(screen_pos); 
-
-    ImGui::SetWindowFontScale(1.5f);
-    ImGui::TextColored(ImVec4(1, 1, 1, 1), "%s", buffer);
-
 }
