@@ -6,6 +6,12 @@
 extern bool IsTaskManagerVisible();
 extern void TriggerTaskManager(bool visible);
 
+extern bool IsCalculatorVisible();
+extern void TriggerCalculator(bool visible);
+
+extern bool IsAboutOSVisible();
+extern void TriggerAboutOS(bool visible);
+
 void Taskbar::draw(GLFWwindow *window)
 {
   ImGuiIO &io = ImGui::GetIO();
@@ -47,13 +53,16 @@ void Taskbar::draw(GLFWwindow *window)
     TriggerTaskManager(!currentState);
   }
 
-  if (currentState) {
-    ImVec2 min = ImGui::GetItemRectMin();
-    ImVec2 max = ImGui::GetItemRectMax();
-    ImVec2 dot_center = ImVec2((min.x + max.x) * 0.5f, max.y + 6.0f);
+  ImGui::SameLine();
+  bool calcState = IsCalculatorVisible();
+  if (ImGui::Button("Calc", ImVec2(60.0f, button_height))) {
+    TriggerCalculator(!calcState);
+  }
 
-    // Dot indicator
-    ImGui::GetWindowDrawList()->AddCircleFilled(dot_center, 2.5f, IM_COL32(255, 255, 255, 255));
+  ImGui::SameLine();
+  bool abtState = IsAboutOSVisible();
+  if (ImGui::Button("About", ImVec2(60.0f, button_height))) {
+    TriggerAboutOS(!abtState);
   }
 
   // Clock Prep

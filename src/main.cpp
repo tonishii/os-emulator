@@ -17,6 +17,14 @@ extern void TriggerTaskManager(bool visible);
 extern void DrawTaskManager();
 extern bool IsTaskManagerVisible();
 
+extern void TriggerCalculator(bool visible);
+extern void DrawCalculator();
+extern bool IsCalculatorVisible();
+
+extern void TriggerAboutOS(bool visible);
+extern void DrawAboutOS();
+extern bool IsAboutOSVisible();
+
 static void glfw_error_callback(int error, const char* description) {
   fprintf(stderr, "GLFW Error %d: %s\n", error, description);
 }
@@ -169,6 +177,8 @@ int main(int, char**) {
     }
 
     DrawTaskManager();
+    DrawCalculator();
+    DrawAboutOS();
 
     // Rendering
     ImGui::Render();
