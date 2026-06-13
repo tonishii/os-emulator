@@ -5,6 +5,7 @@
 
 void TriggerTaskManager(bool visible);
 void DrawTaskManager();
+bool IsTaskManagerVisible();
 
 int main() {
   // 1. Initialize GLFW & OpenGL Context
@@ -48,7 +49,7 @@ int main() {
   ImGui_ImplOpenGL3_Init(glsl_version);
 
   // task manager var
-  bool visibleTM = false;
+  // bool visibleTM = false;
 
   // 3. Main Emulator Loop
   while (!glfwWindowShouldClose(window)) {
@@ -62,9 +63,11 @@ int main() {
     // Build your emulator UI
     ImGui::Begin("Emulator Debugger");
     ImGui::Text("CPU Registers");
+    bool currentState = IsTaskManagerVisible();
+
     if (ImGui::Button("Task Manager")) {
-      visibleTM = !visibleTM;
-      TriggerTaskManager(!visibleTM);
+      currentState = !currentState;
+      TriggerTaskManager(currentState);
     }
     
 

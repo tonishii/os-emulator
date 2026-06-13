@@ -30,7 +30,7 @@ public:
         };
     }
     void SetVisible(bool visible) { m_IsVisible = visible; }
-    
+    bool IsVisible() const { return m_IsVisible; }
     void Draw() {
         if (!m_IsVisible) return;
 
@@ -85,6 +85,10 @@ public:
 };
 
 static TaskManager taskManager;
+
+bool IsTaskManagerVisible() {
+    return taskManager.IsVisible(); 
+}
 
 void TriggerTaskManager(bool visible) {
     taskManager.SetVisible(visible);
