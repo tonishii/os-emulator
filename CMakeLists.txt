@@ -15,6 +15,9 @@ set(SOURCES
     src/Desktop.cpp
     src/Calculator.cpp
     src/AboutOS.cpp
+    src/booploader.cpp
+    src/booploader.h
+    # src/emulator.cpp
 
     # --- THE CORE IMGUI FILES ---
     vendor/imgui/imgui.cpp
